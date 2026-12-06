@@ -18,7 +18,7 @@
 <section id="play"><div class="hero"><div><div class="eyebrow">MOUNIER’S LIFTING CHALLENGE</div><h1>Keep the rhythm. Beat the <span class="gold">load.</span></h1><p>Tap the worker to lift. Stop tapping and the load slips back. Test all 5 pulley setups to unlock the Data lab.</p></div><div class="mission"><small>SETUPS COMPLETED</small><strong id="mastery">0 / 5</strong><small id="masteryHint">Test all 5 setups to unlock Data lab.</small></div></div><div class="layout"><div><div class="arena"><div class="hud"><div><small>Lift height</small><strong id="hudHeight">0.00 m</strong></div><div><small>Taps</small><strong id="hudTaps">0</strong></div><div><small>Time</small><strong id="hudTime">0.0 s</strong></div><div><small>Required pull</small><strong id="hudForce" class="gold">196 N</strong></div></div><div class="scene"><svg id="scene" viewBox="0 0 900 470" aria-label="Pulley rig with a worker and moving load" role="img"></svg><span class="scene-note" id="sceneLabel">DIRECT LIFT · REALISTIC FRICTION</span><button id="actorTap" class="actor-hit" aria-label="Tap worker to lift the load"></button><div class="win hidden" id="win"><div class="winbox"><div class="badge" id="winBadge">★ ★ ★</div><div class="eyebrow" id="winEyebrow">LIFT COMPLETE · TRIAL SAVED</div><h2 id="winTitle">Load secured!</h2><p id="winSummary"></p><div class="btnrow"><button class="primary" id="again">Try another lift</button><button id="winData">Compare results</button></div><small id="winNote">A catch holds the load after you reach the target.</small></div></div></div><div class="game-bottom"><div class="statusrow"><strong id="motionStatus" role="status">READY TO LIFT</strong><span id="progressLabel">Target: 1.00 m</span></div><div class="progress" role="progressbar" aria-label="Lift progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="progressFill"></div></div><div class="actions"><button id="tapBtn" class="primary tap-btn">TAP TO PULL<small>Tap the worker, this button, or press Space repeatedly</small></button><button id="pauseBtn">Pause</button><button id="resetBtn">Restart</button></div></div></div><div class="cards"><article><small id="travelTitle">LIFTING DISTANCE</small><strong id="ropeNow">0.00 m</strong><small id="travelHint">Hands and load move together.</small></article><article><small>TOTAL LOAD WEIGHT</small><strong id="weightNow">196 N</strong><small id="weightHint">Includes load + moving pulley block mass.</small></article><article><small>PERSONAL BEST · THIS SETUP</small><strong id="bestNow">No record yet</strong><small>Same mass, height and rig settings.</small></article></div></div>
 <aside class="panel settings"><h2>Choose your rig</h2><div class="rigs" id="rigButtons"></div><div class="labelrow"><label for="mass">Load mass</label><output id="massLabel">20 kg</output></div><input id="mass" type="range" min="2" max="50" value="20" step="1"><div class="labelrow"><label for="height">Target height</label><output id="heightLabel">1.00 m</output></div><input id="height" type="range" min="0.4" max="4" value="1" step="0.2"><div id="activeConstraintBox" class="pace" style="margin-top:16px"><div class="labelrow"><b>REAL-WORLD CONDITIONS</b><button type="button" id="clearMissionBtn" class="hidden" style="padding:4px 9px;font-size:11px">Reset to standard</button></div><small id="constraintSummary" style="margin-top:6px">Real-life physics active: 5% friction per pulley wheel, 2 kg per moving pulley block, and 250 N safe worker strength limit.</small></div><div class="pace"><div class="labelrow"><b>YOUR EFFORT</b><b id="paceLabel" class="gold">0%</b></div><div class="meter"><div class="meter-fill" id="effortFill"></div><div class="threshold" title="Required effort"></div></div><div class="labelrow"><small>0</small><small>Required</small><small>200%</small></div><small id="paceHint">Keep tapping to cross the white line.</small><small id="paceTarget" style="margin-top:10px"></small></div><p class="aside-foot">Changing a setting restarts the current attempt. Completed trials stay saved.</p></aside></div></section>
 <section id="data" class="hidden"><div class="hero"><div><div class="eyebrow">TURN PLAY INTO EVIDENCE</div><h1>Your lifting record.</h1><p>Compare trials across all 5 pulley setups. Use these measurements as evidence in your Engineering Scenarios.</p></div></div><div class="panel"><div class="sectionhead"><h2>Completed trials</h2><div class="btnrow"><button id="exportTrials">Download CSV</button><button id="clearTrials">Clear trials</button></div></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Rig</th><th>Mass</th><th>Height</th><th>Taps</th><th>Time</th><th>Required pull</th><th>Net rope</th><th>Work in/out</th><th>IMA / AMA</th><th>Efficiency</th><th>Ergonomic Zone</th></tr></thead><tbody id="trialRows"></tbody></table></div><p class="foot">Real-life model includes 5% friction per pulley wheel and 2 kg mass per moving pulley block. Ergonomic zones: Gentle (&lt; 100 N), Moderate (100–250 N), Heavy (250–400 N), Impossible (&gt; 400 N).</p></div><div class="panel" style="margin-top:20px"><h2>Required pull versus load mass</h2><svg id="chart" viewBox="0 0 900 270" role="img" aria-label="Scatter plot of required pulling force against load mass" style="width:100%;max-height:300px"></svg><p class="muted" id="chartSummary"></p></div></section>
-<section id="analysis" class="hidden"><div class="hero"><div><div class="eyebrow">ENGINEERING CHALLENGES · CER</div><h1>Solve real-world scenarios.</h1><p>Select each scenario tab below, load its conditions into the simulator to test your prediction, and complete its Claim–Evidence–Reasoning (CER) response.</p></div></div><div class="panel"><div class="scenario-tabs" role="tablist" aria-label="Engineering scenarios"><button role="tab" class="active" data-scen="0" aria-selected="true">Scenario 1 · Construction Site</button><button role="tab" class="active" data-scen="1" aria-selected="false">Scenario 2 · Emergency Rescue</button><button role="tab" class="active" data-scen="2" aria-selected="false">Scenario 3 · Battery Winch</button></div><div id="scenarioWorkspace"></div><div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)"><button id="saveReport" class="primary">Save lab report & unlock Physics Summary</button><p class="foot">Saving downloads a formatted Word (.doc) report, opens your email client addressed to ahmedpyra0@gmail.com with the full report summary, and unlocks the Grade 11 Physics Summary tab.</p><p id="reportStatus" role="status"></p></div></div></section>
+<section id="analysis" class="hidden"><div class="hero"><div><div class="eyebrow">ENGINEERING CHALLENGES · CER</div><h1>Solve real-world scenarios.</h1><p>Select each scenario tab below, load its conditions into the simulator to test your prediction, and complete its Claim–Evidence–Reasoning (CER) response.</p></div></div><div class="panel"><div class="scenario-tabs" role="tablist" aria-label="Engineering scenarios"><button role="tab" class="active" data-scen="0" aria-selected="true">Scenario 1 · Construction Site</button><button role="tab" class="active" data-scen="1" aria-selected="false">Scenario 2 · Emergency Rescue</button><button role="tab" class="active" data-scen="2" aria-selected="false">Scenario 3 · Battery Winch</button></div><div id="scenarioWorkspace"></div><div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)"><button id="saveReport" class="primary">Save lab report & unlock Physics Summary</button></div></div></section>
 <section id="summary" class="hidden"><div class="hero"><div><div class="eyebrow">GRADE 11 PHYSICS · CONCEPT RECAP</div><h1>How pulleys really work.</h1><p>You tested the rigs and defended your engineering choices. Here is the simple physics behind what you observed.</p></div></div><div class="panel"><h2>The Core Idea: The Force–Distance Trade-Off</h2><p>Pulleys do <b>not</b> create free energy or reduce the total work needed to lift an object. Instead, they let you trade <b>force</b> for <b>distance</b>: by supporting the load with more rope strands, each strand carries a fraction of the weight, so you pull with less force—but you have to pull much more rope to raise the load the same height.</p><div class="summary-grid"><div class="formula-card"><h3>1. Gravity & Weight</h3><p class="muted">Every kilogram of mass is pulled down by Earth's gravity (g = 9.8 m/s²). In real life, moving pulley wheels also have mass that you must lift along with the cargo.</p><div class="formula-eq">Weight (N) = Mass (kg) × 9.8 m/s²</div></div><div class="formula-card"><h3>2. Ideal vs. Actual Mechanical Advantage</h3><p class="muted"><b>IMA</b> equals the number of rope strands supporting the load. <b>AMA</b> is lower in real life because axle friction and moving pulley weight add extra resistance.</p><div class="formula-eq">IMA = Supporting Strands (n)<br>AMA = Load Weight ÷ Required Pull</div></div><div class="formula-card"><h3>3. Rope Travel & Tapping Speed</h3><p class="muted">More supporting strands lower the force needed (so you can tap at a slower, comfortable pace), but the rope travels <b>n times</b> farther than the load rises.</p><div class="formula-eq">Rope Pulled = n × Lift Height</div></div><div class="formula-card"><h3>4. Work & Efficiency</h3><p class="muted">Useful work lifts the load. Input work is what you put into the rope. Friction turns extra input work into heat, lowering efficiency.</p><div class="formula-eq">Work = Force × Distance<br>Efficiency (%) = (Work Out ÷ Work In) × 100</div></div></div><div class="record" style="margin-top:20px"><h3 style="margin:0 0 8px;color:var(--mint)">Key Takeaways from Your 3 Scenarios</h3><ul style="margin:0;padding-left:20px;line-height:1.7;color:#d6e2f8"><li><b>Strength Limits (Scenario 1):</b> When a load is heavier than a worker's safe pulling limit, adding supporting strands divides the required force until it drops into a safe ergonomic zone.</li><li><b>Time & Speed Limits (Scenario 2):</b> More pulleys are not always better! Extra strands multiply rope distance, which takes more time and taps to pull when racing against a clock.</li><li><b>Energy & Friction Limits (Scenario 3):</b> Every pulley wheel adds friction (and moving wheels add mass). Using too many pulleys wastes battery energy as heat and can even make lifting a very light load harder!</li></ul></div></div></section>
 <section id="teacher" class="hidden"><div class="hero"><div><div class="eyebrow">LOCAL CLASSROOM RECORDS</div><h1>Teacher review.</h1><p>Reports from this browser only. This is a local review screen, not a secure sign-in or a shared online classroom.</p></div></div><div class="panel"><div class="btnrow"><button id="exportReports">Export reports JSON</button><button id="importReports">Import reports JSON</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="analysisgrid"><div><label for="teacherFilter">Teacher</label><input type="text" id="teacherFilter" placeholder="Filter by teacher name"></div><div><label for="classFilter">Class</label><input type="text" id="classFilter" placeholder="Filter by class"></div></div><div id="reports"></div></div></section>
 <p class="foot"><b>GRADE 11 · LESSON 6</b> &nbsp; Keep the load and height unchanged when comparing rigs. Pause freezes the scene.</p></div>
@@ -35,6 +35,9 @@ const RIGS=[
   {id:'four',name:'Block and tackle',short:'4 strands',n:4,wheels:4,moving:2,color:'#64c9ff',note:'4 supporting strands'}
 ];
 const KEY='lift-rush-v2';
+const REPORT_RECIPIENT_EMAIL='ahmedpyra0@gmail.com';
+const REPORT_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbwAsDhFqjieXA6Ez7z_-o9Gi3zPKY1k2bfOG9xYQQ4-EXxapiaMmsTnZ7_O8U0ItKLe/exec';
+
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(KEY+key))??fallback}catch{return fallback}}
 function write(key,v){try{localStorage.setItem(KEY+key,JSON.stringify(v))}catch{}}
 
@@ -45,7 +48,6 @@ if(!Array.isArray(reports))reports=[];
 let entered=false;
 let activeScenarioIdx=0;
 
-// Predetermined real-life defaults: realistic friction (5%/wheel), moving pulley mass (2 kg/moving wheel), 250 N worker strength cap
 const DEFAULT_CONDITIONS={
   label:'Standard Lab Conditions',
   maxPull:250,
@@ -53,7 +55,7 @@ const DEFAULT_CONDITIONS={
   timeLimit:0,
   energyLimit:0,
   requireDownward:false,
-  note:'Real-life physics active: 5% friction per pulley wheel, 2 kg per moving pulley block, and 250 N safe worker strength cap.'
+  note:'Real-life physics active: 5% friction per pulley wheel, 2 kg per moving pulley block, and 250 N safe worker strength limit.'
 };
 
 let S={
@@ -92,7 +94,6 @@ function getZone(force){
   return{label:'Impossible',desc:'Exceeds human capacity',color:'#ff6b8b'};
 }
 
-// Always uses predetermined real-life physics: 5% friction per wheel + 2 kg per moving pulley wheel
 function physics(rig=S.rig,mass=S.mass,height=S.target){
   let r=RIGS[rig];
   let loadWeight=mass*9.8;
@@ -258,7 +259,6 @@ function update(){
   const completedCount=new Set(trials.map(t=>t.rig)).size;
   const unlocked=completedCount>=RIGS.length;
 
-  // Lock/unlock Data tab and Summary tab
   const navData=$('navData');
   navData.textContent=unlocked?'02 · Data lab':'02 · Data lab 🔒';
   navData.style.opacity=unlocked?'1':'0.55';
@@ -584,7 +584,7 @@ document.querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{
   renderScenarioWorkspace();
 });
 
-function buildDocReport(rep){
+function buildDocHtml(rep){
   const studentTrials=rep.trials.length?rep.trials:trials;
   const trialRowsHtml=studentTrials.length
     ?studentTrials.map((t,i)=>`<tr>
@@ -611,8 +611,7 @@ function buildDocReport(rep){
       </div>`).join('')
     :'<p>No CER scenario responses entered.</p>';
 
-  const safeStudent=(rep.profile.student||'Student').replace(/[^a-zA-Z0-9_-]+/g,'_');
-  const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta charset="utf-8"><title>Lift Rush Lab Report</title>
 <style>
   body{font-family:Calibri,Arial,sans-serif;color:#0f172a;line-height:1.5;margin:28px;}
@@ -644,60 +643,62 @@ function buildDocReport(rep){
   ${cerHtml}
 </body>
 </html>`;
-
-  download(`Lift_Rush_Report_${safeStudent}.doc`, docHtml, 'application/msword;charset=utf-8');
 }
 
-function buildPlainTextReport(rep){
+function buildDocReport(rep){
+  const safeStudent=(rep.profile.student||'Student').replace(/[^a-zA-Z0-9_-]+/g,'_');
+  download(`Lift_Rush_Report_${safeStudent}.doc`, buildDocHtml(rep), 'application/msword;charset=utf-8');
+}
+
+async function sendReportToRecipient(rep){
+  if(!REPORT_WEBHOOK_URL)return false;
+  const docHtml=buildDocHtml(rep);
   const studentTrials=rep.trials.length?rep.trials:trials;
   const trialLines=studentTrials.length
-    ?studentTrials.map((t,i)=>`${i+1}. ${t.name} | Mass: ${t.mass} kg | Height: ${t.height.toFixed(2)} m | Taps: ${t.taps} | Time: ${t.time.toFixed(1)} s | Pull: ${t.force.toFixed(1)} N | Rope: ${t.rope.toFixed(2)} m | Work In/Out: ${t.workIn.toFixed(1)}/${t.workOut.toFixed(1)} J | IMA/AMA: ${t.ima}/${t.ama.toFixed(2)} | Eff: ${t.eff.toFixed(1)}% | Zone: ${t.zone||getZone(t.force).label}`).join('\n')
+    ?studentTrials.map((t,i)=>`${i+1}. ${t.name} | Mass: ${t.mass} kg | Height: ${t.height.toFixed(2)} m | Taps: ${t.taps} | Time: ${t.time.toFixed(1)} s | Pull: ${t.force.toFixed(1)} N | Rope: ${t.rope.toFixed(2)} m | Eff: ${t.eff.toFixed(1)}%`).join('\n')
     :'No trials recorded yet.';
-
   const cerLines=Object.keys(rep.answers||{}).length
-    ?Object.entries(rep.answers).map(([k,v])=>`[${k}]\n${v||'(No response entered)'}`).join('\n\n')
+    ?Object.entries(rep.answers).map(([k,v])=>`${k}:\n${v||'(No response entered)'}`).join('\n\n')
     :'No CER scenario responses entered.';
-
-  return [
-    'LIFT RUSH · PULLEY CHALLENGE LAB REPORT',
-    '====================================',
+  const readableReport=[
     `Student Name: ${rep.profile.student||'Guest'}`,
     `Class / Section: ${rep.profile.class||'—'}`,
     `Teacher Name: ${rep.profile.teacher||'—'}`,
     `Date Submitted: ${new Date(rep.date).toLocaleString()}`,
     '',
-    '1. RECORDED SIMULATION TRIALS',
-    '-----------------------------',
+    '--- RECORDED SIMULATION TRIALS ---',
     trialLines,
     '',
-    '2. ENGINEERING SCENARIOS (CER)',
-    '------------------------------',
+    '--- ENGINEERING SCENARIOS (CER) ---',
     cerLines
   ].join('\n');
+
+  const safeStudent=(rep.profile.student||'Student').replace(/[^a-zA-Z0-9_-]+/g,'_');
+  const fileName=`Lift_Rush_Report_${safeStudent}.doc`;
+
+  const payload=JSON.stringify({
+    recipientEmail:REPORT_RECIPIENT_EMAIL,
+    subject:`Lift Rush Lab Report — ${rep.profile.student||'Guest'}`,
+    studentName:rep.profile.student||'Guest',
+    classSection:rep.profile.class||'—',
+    teacherName:rep.profile.teacher||'—',
+    submittedAt:new Date(rep.date).toLocaleString(),
+    trialsCount:studentTrials.length,
+    reportSummary:readableReport,
+    reportHtml:docHtml,
+    fileName
+  });
+
+  await fetch(REPORT_WEBHOOK_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:payload
+  });
+  return true;
 }
 
-function sendReportEmail(rep){
-  const to='ahmedpyra0@gmail.com';
-  const student=rep.profile.student||'Guest';
-  const cls=rep.profile.class?` (${rep.profile.class})`:'';
-  const subject=encodeURIComponent(`Lift Rush Lab Report - ${student}${cls}`);
-  const fullBody=buildPlainTextReport(rep);
-  const shortBody=encodeURIComponent(fullBody.slice(0,1500));
-  const mailtoUrl=`mailto:${to}?subject=${subject}&body=${shortBody}`;
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(fullBody).catch(()=>{});
-    }
-  }catch{}
-  const link=document.createElement('a');
-  link.href=mailtoUrl;
-  link.style.display='none';
-  document.body.appendChild(link);
-  link.click();
-  setTimeout(()=>link.remove(),300);
-}
-
-$('saveReport').onclick=()=>{
+$('saveReport').onclick=async ()=>{
   let r={
     id:Date.now()+'-'+Math.random().toString(36).slice(2),
     date:new Date().toISOString(),
@@ -709,11 +710,17 @@ $('saveReport').onclick=()=>{
   write('-reports',reports);
   summaryUnlocked=true;
   write('-summary-unlocked',true);
-  const mailtoHref=`mailto:ahmedpyra0@gmail.com?subject=${encodeURIComponent('Lift Rush Lab Report - '+(r.profile.student||'Guest'))}&body=${encodeURIComponent(buildPlainTextReport(r).slice(0,1500))}`;
-  $('reportStatus').innerHTML=`Report saved and downloaded as <b>.doc</b>. Full report text was copied to clipboard—if your mail app didn't open automatically, <a href="${esc(mailtoHref)}" style="color:var(--mint);text-decoration:underline">click here to email ahmedpyra0@gmail.com</a>.`;
   buildDocReport(r);
-  sendReportEmail(r);
-  toast('Report saved (.doc downloaded & email triggered for ahmedpyra0@gmail.com).');
+  if(REPORT_WEBHOOK_URL){
+    try{
+      await sendReportToRecipient(r);
+      toast('Report saved, downloaded (.doc), and sent.');
+    }catch{
+      toast('Report saved and downloaded (.doc). Could not send email automatically.');
+    }
+  }else{
+    toast('Report saved and downloaded (.doc). Physics Summary unlocked.');
+  }
   update();
 };
 
