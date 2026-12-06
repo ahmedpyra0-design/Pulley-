@@ -1,0 +1,726 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lift Rush | Pulley Challenge</title><style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#e9efff;background:#080e20;font-size:16px;--muted:#a6b4d1;--mint:#60efcb;--gold:#ffc45a;--line:#2b3857}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#202850 0,transparent 55%),#080e20}button,input,select,textarea{font:inherit}button{cursor:pointer}button,select,input,textarea{outline-offset:4px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint)}button{border:1px solid #3c4c70;background:#202d49;color:#e9efff;padding:11px 17px;border-radius:12px;font-weight:700;transition:background .15s,transform .1s}button:hover{background:#304269}button:active{transform:translateY(2px)}button:disabled{cursor:default;opacity:.45}.primary{background:var(--gold);border-color:var(--gold);color:#1d2134;box-shadow:0 4px 0 #9f6c28}.primary:hover{background:#ffda87}.mint{color:var(--mint)}.gold{color:var(--gold)}.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.shell{max-width:1440px;margin:auto;padding:22px 28px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{font-size:24px;letter-spacing:-1px;font-weight:900;display:flex;gap:12px;align-items:center}.logo{display:grid;place-items:center;background:var(--gold);color:#17213a;width:40px;height:40px;border-radius:12px;font-size:28px}.brand small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:4px}.nav{display:flex;gap:7px;background:#111b32;padding:5px;border:1px solid var(--line);border-radius:15px}.nav button{background:none;border:0;color:var(--muted);font-size:14px}.nav button.active{background:#34416c;color:white}.headeractions{display:flex;gap:8px}.headeractions button{font-size:13px;padding:9px 11px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}h1{font-size:clamp(30px,3.2vw,43px);line-height:1.12;margin:8px 0;letter-spacing:-1.5px}h2{font-size:22px;margin:0 0 12px}p{line-height:1.55;margin:8px 0}.eyebrow{font-weight:800;font-size:12px;letter-spacing:2px;color:var(--mint)}.hero p{color:var(--muted);font-size:15px;max-width:740px}.mission{background:#162640;border:1px solid #315474;border-radius:14px;padding:14px 18px;min-width:200px}.mission strong{display:block;font-size:24px;color:var(--gold)}.mission small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.arena{border:1px solid #35446c;background:#111d35;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 24px 80px #0004}.hud{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 20px;border-bottom:1px solid var(--line);background:#132039;gap:12px}.hud small{color:var(--muted);font-size:12px;display:block;letter-spacing:1px;text-transform:uppercase}.hud strong{display:block;font-size:24px;margin-top:5px;font-variant-numeric:tabular-nums}.scene{position:relative;background:#121e38}.scene svg{width:100%;height:auto;display:block}.actor-hit{position:absolute;left:73%;top:48%;width:19%;height:43%;background:transparent!important;border:none;box-shadow:none!important;touch-action:manipulation;user-select:none;border-radius:35%}.actor-hit:active{transform:none}.actor-hit:focus-visible{outline:3px dashed var(--gold)}.scene .scene-note{position:absolute;left:20px;top:16px;border:1px solid #385474;background:#13243ae8;border-radius:9px;padding:8px 12px;color:#bdd2e5;font-size:12px}.game-bottom{padding:16px 22px 20px;background:#132039}.statusrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}.statusrow strong{color:var(--mint)}.progress{height:12px;border-radius:8px;background:#070e20;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#47b1ff,#60efcb);border-radius:8px}.actions{display:flex;gap:10px;margin-top:16px}.tap-btn{flex:1;font-size:18px;padding:16px;touch-action:manipulation;user-select:none}.tap-btn small{font-size:12px;font-weight:500;display:block;margin-top:4px}.panel{background:#131e35;border:1px solid var(--line);border-radius:20px;padding:20px}.panel h2{font-size:17px}.rigs{display:grid;gap:7px}.rig{display:flex;align-items:center;gap:10px;text-align:left;background:#19253e;border-color:#2b3a59;padding:10px 12px;font-size:14px}.rig small{display:block;font-size:12px;font-weight:400;margin-top:4px;color:var(--muted)}.rig .icon{background:#2c3958;border-radius:9px;min-width:32px;height:32px;display:grid;place-items:center;font-size:18px;color:var(--gold)}.rig.active{border-color:var(--mint);background:#173b43}.rig.active .icon{background:#276255;color:#8fffe3}label{display:block;margin:18px 0 10px;font-size:14px;font-weight:700}.labelrow{display:flex;justify-content:space-between;align-items:center}.labelrow label{margin-bottom:8px}.labelrow output{color:var(--gold);font-weight:800}input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer}select,input[type=text],textarea{background:#0d172c;color:#e9efff;border:1px solid #3c4c70;border-radius:10px;padding:11px;width:100%}.pace{background:#0a1327;border:1px solid #2d405c;border-radius:13px;padding:14px;margin-top:18px}.pace .labelrow{font-size:13px}.meter{height:18px;background:#222d47;border-radius:8px;position:relative;margin:12px 0;overflow:hidden}.meter-fill{height:100%;width:0;background:var(--gold)}.threshold{position:absolute;left:50%;top:0;height:100%;border-left:2px solid white}.pace small{font-size:12px;color:var(--muted);line-height:1.5;display:block}.aside-foot{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.cards article{border:1px solid var(--line);border-radius:15px;padding:18px;background:#101b31}.cards small{color:var(--muted);font-size:13px}.cards strong{font-size:24px;display:block;margin:8px 0;color:var(--mint)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.tablewrap{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:14px 12px;text-align:left;border-bottom:1px solid #2b3857}th{font-size:12px;color:var(--muted);text-transform:uppercase}textarea{min-height:100px;resize:vertical;line-height:1.5}.analysisgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wide{grid-column:1/-1}.btnrow{display:flex;gap:10px;flex-wrap:wrap}details{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:18px;color:var(--muted);font-size:14px;line-height:1.7}summary{cursor:pointer;color:#e9efff;font-weight:700}.modal{position:fixed;inset:0;background:#030817c9;backdrop-filter:blur(8px);z-index:20;display:grid;place-items:center;padding:20px}.modalbox{width:min(550px,100%);border-radius:24px;background:linear-gradient(145deg,#24345a,#111b32);border:1px solid #52638a;padding:30px;box-shadow:0 30px 100px #0007}.modalbox h2{font-size:32px;letter-spacing:-1px}.modalbox p{color:#bac8e0}.modalbox label{margin-top:12px}.close{float:right;background:transparent;border:0;font-size:22px}.win{position:absolute;inset:0;background:#061126d9;z-index:4;display:flex;align-items:center;justify-content:center;text-align:center;backdrop-filter:blur(4px);padding:25px}.winbox{max-width:420px}.win h2{font-size:40px;margin:10px 0}.win .badge{font-size:50px}.win p{color:#b9cbe3}.win .btnrow{justify-content:center;margin-top:22px}.win small{display:block;color:var(--muted);margin-top:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--mint);color:#12332e;padding:13px 22px;border-radius:12px;z-index:40;font-weight:700;box-shadow:0 8px 30px #0005;max-width:90vw}.spark{animation:pop .25s ease-out}.record{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}.foot{font-size:12px;color:#8497b7;margin:20px 0;line-height:1.6}.foot b{color:#bac9e0}@keyframes pop{50%{filter:brightness(1.8)}}@media(max-width:1050px){header{flex-wrap:wrap}.layout{grid-template-columns:1fr 280px}.shell{padding:18px}.mission{display:none}}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel.settings{order:2}.rigs{grid-template-columns:1fr 1fr}.hero p{font-size:14px}.hud{padding:14px 10px}.hud strong{font-size:20px}.hud small{font-size:10px}.analysisgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{width:100%;order:3}.nav button{flex:1;padding:10px 5px;font-size:12px}.headeractions button{padding:8px}.scene-note{display:none}.game-bottom{padding:14px}.statusrow{font-size:12px}.tap-btn{font-size:16px}.actions{flex-wrap:wrap}.win h2{font-size:29px}.win .badge{font-size:30px}.scene .win p{font-size:13px}.win .btnrow{margin-top:10px}.rig small{font-size:11px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.portal{min-height:100svh;display:grid;place-content:center;padding:32px;max-width:1050px;margin:auto}.portal h1{font-size:clamp(44px,7vw,76px);max-width:800px;margin:24px 0}.portal-intro{max-width:600px;color:var(--muted);font-size:18px}.portal-options{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:32px 0}.portal-card{text-align:left;padding:30px;background:linear-gradient(145deg,#24385b,#142139);border:1px solid #49617f;border-radius:22px}.portal-card:hover{border-color:var(--mint);background:#243e55}.portal-card strong{display:block;font-size:25px;margin:16px 0 10px}.portal-card span{display:block;color:#b8cbe1;font-weight:400;line-height:1.6}.portal-icon{font-size:38px!important;color:var(--gold)!important}.portal-card em{display:block;color:var(--mint);font-style:normal;margin-top:24px}@media(max-width:600px){.portal-options{grid-template-columns:1fr}.portal{padding:24px}.portal h1{font-size:42px}.portal-card{padding:22px}}
+.scenario-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.scenario-tabs button{background:#19253e;border-color:#2b3a59;color:var(--muted);font-size:14px;padding:10px 16px}
+.scenario-tabs button.active{background:#34416c;border-color:var(--mint);color:#fff}
+.brief-box{background:#0d172c;border:1px solid #315474;border-radius:14px;padding:18px;margin-bottom:16px}
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.brief-stat{background:#132039;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.brief-stat small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.brief-stat strong{display:block;font-size:16px;color:var(--gold);margin-top:4px}
+.cer-grid{display:grid;gap:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.formula-card{background:#0d172c;border:1px solid #2d405c;border-radius:14px;padding:18px}
+.formula-card h3{margin:0 0 8px;font-size:16px;color:var(--gold)}
+.formula-eq{background:#132039;border-left:3px solid var(--mint);padding:10px 12px;border-radius:6px;font-weight:700;color:#fff;margin:10px 0;font-size:14px}
+</style></head><body><main class="portal" id="portal"><div class="brand"><div class="logo">↟</div><div>LIFT <span class="gold">RUSH</span><small>THE PULLEY CHALLENGE</small></div></div><h1>Small taps.<br>Big <span class="gold">lifts.</span></h1><p class="portal-intro">One load. Five ways to lift it. Discover how pulleys change the effort, then use your results to explain why.</p><div class="portal-options"><button class="portal-card" id="studentPortal"><span class="portal-icon">↟</span><strong>Student portal</strong><span>Tap the worker, lift the load and investigate the force–distance trade-off.</span><em>Enter the lab →</em></button><button class="portal-card" id="teacherPortal"><span class="portal-icon">▤</span><strong>Teacher portal</strong><span>Review saved investigations and import your students’ downloaded reports.</span><em>Open dashboard →</em></button></div><p class="foot">GRADE 11 · LESSON 6<br>Works on this device. No account needed. Reports can be downloaded and shared.</p></main><div class="shell hidden" id="labShell"><header><div class="brand"><div class="logo">↟</div><div>LIFT <span class="gold">RUSH</span><small>THE PULLEY CHALLENGE</small></div></div><nav class="nav" aria-label="Lab sections"><button data-tab="play" class="active">01 · Play & lift</button><button data-tab="data" id="navData" title="Complete all 5 pulley setups first">02 · Data lab 🔒</button><button data-tab="analysis">03 · Explain & solve</button><button data-tab="summary" id="navSummary" class="hidden">04 · Physics summary</button></nav><div class="headeractions"><button id="portalBtn" class="hidden">Switch portal</button><button id="profileBtn">Your profile</button><button id="teacherBtn" class="hidden">Teacher records</button><button id="helpBtn" aria-label="How to play">?</button></div></header>
+<section id="play"><div class="hero"><div><div class="eyebrow">MOUNIER’S LIFTING CHALLENGE</div><h1>Keep the rhythm. Beat the <span class="gold">load.</span></h1><p>Tap the worker to lift. Stop tapping and the load slips back. Test all 5 pulley setups to unlock the Data lab.</p></div><div class="mission"><small>SETUPS COMPLETED</small><strong id="mastery">0 / 5</strong><small id="masteryHint">Test all 5 setups to unlock Data lab.</small></div></div><div class="layout"><div><div class="arena"><div class="hud"><div><small>Lift height</small><strong id="hudHeight">0.00 m</strong></div><div><small>Taps</small><strong id="hudTaps">0</strong></div><div><small>Time</small><strong id="hudTime">0.0 s</strong></div><div><small>Required pull</small><strong id="hudForce" class="gold">196 N</strong></div></div><div class="scene"><svg id="scene" viewBox="0 0 900 470" aria-label="Pulley rig with a worker and moving load" role="img"></svg><span class="scene-note" id="sceneLabel">DIRECT LIFT · REALISTIC FRICTION</span><button id="actorTap" class="actor-hit" aria-label="Tap worker to lift the load"></button><div class="win hidden" id="win"><div class="winbox"><div class="badge" id="winBadge">★ ★ ★</div><div class="eyebrow" id="winEyebrow">LIFT COMPLETE · TRIAL SAVED</div><h2 id="winTitle">Load secured!</h2><p id="winSummary"></p><div class="btnrow"><button class="primary" id="again">Try another lift</button><button id="winData">Compare results</button></div><small id="winNote">A catch holds the load after you reach the target.</small></div></div></div><div class="game-bottom"><div class="statusrow"><strong id="motionStatus" role="status">READY TO LIFT</strong><span id="progressLabel">Target: 1.00 m</span></div><div class="progress" role="progressbar" aria-label="Lift progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div id="progressFill"></div></div><div class="actions"><button id="tapBtn" class="primary tap-btn">TAP TO PULL<small>Tap the worker, this button, or press Space repeatedly</small></button><button id="pauseBtn">Pause</button><button id="resetBtn">Restart</button></div></div></div><div class="cards"><article><small id="travelTitle">LIFTING DISTANCE</small><strong id="ropeNow">0.00 m</strong><small id="travelHint">Hands and load move together.</small></article><article><small>TOTAL LOAD WEIGHT</small><strong id="weightNow">196 N</strong><small id="weightHint">Includes load + moving pulley block mass.</small></article><article><small>PERSONAL BEST · THIS SETUP</small><strong id="bestNow">No record yet</strong><small>Same mass, height and rig settings.</small></article></div></div>
+<aside class="panel settings"><h2>Choose your rig</h2><div class="rigs" id="rigButtons"></div><div class="labelrow"><label for="mass">Load mass</label><output id="massLabel">20 kg</output></div><input id="mass" type="range" min="2" max="50" value="20" step="1"><div class="labelrow"><label for="height">Target height</label><output id="heightLabel">1.00 m</output></div><input id="height" type="range" min="0.4" max="4" value="1" step="0.2"><div id="activeConstraintBox" class="pace" style="margin-top:16px"><div class="labelrow"><b>REAL-WORLD CONDITIONS</b><button type="button" id="clearMissionBtn" class="hidden" style="padding:4px 9px;font-size:11px">Reset to standard</button></div><small id="constraintSummary" style="margin-top:6px">Real-life physics active: 5% friction per pulley wheel, 2 kg per moving pulley block, and 250 N safe worker strength limit.</small></div><div class="pace"><div class="labelrow"><b>YOUR EFFORT</b><b id="paceLabel" class="gold">0%</b></div><div class="meter"><div class="meter-fill" id="effortFill"></div><div class="threshold" title="Required effort"></div></div><div class="labelrow"><small>0</small><small>Required</small><small>200%</small></div><small id="paceHint">Keep tapping to cross the white line.</small><small id="paceTarget" style="margin-top:10px"></small></div><p class="aside-foot">Changing a setting restarts the current attempt. Completed trials stay saved.</p></aside></div></section>
+<section id="data" class="hidden"><div class="hero"><div><div class="eyebrow">TURN PLAY INTO EVIDENCE</div><h1>Your lifting record.</h1><p>Compare trials across all 5 pulley setups. Use these measurements as evidence in your Engineering Scenarios.</p></div></div><div class="panel"><div class="sectionhead"><h2>Completed trials</h2><div class="btnrow"><button id="exportTrials">Download CSV</button><button id="clearTrials">Clear trials</button></div></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Rig</th><th>Mass</th><th>Height</th><th>Taps</th><th>Time</th><th>Required pull</th><th>Net rope</th><th>Work in/out</th><th>IMA / AMA</th><th>Efficiency</th><th>Ergonomic Zone</th></tr></thead><tbody id="trialRows"></tbody></table></div><p class="foot">Real-life model includes 5% friction per pulley wheel and 2 kg mass per moving pulley block. Ergonomic zones: Gentle (&lt; 100 N), Moderate (100–250 N), Heavy (250–400 N), Impossible (&gt; 400 N).</p></div><div class="panel" style="margin-top:20px"><h2>Required pull versus load mass</h2><svg id="chart" viewBox="0 0 900 270" role="img" aria-label="Scatter plot of required pulling force against load mass" style="width:100%;max-height:300px"></svg><p class="muted" id="chartSummary"></p></div></section>
+<section id="analysis" class="hidden"><div class="hero"><div><div class="eyebrow">ENGINEERING CHALLENGES · CER</div><h1>Solve real-world scenarios.</h1><p>Select each scenario tab below, load its conditions into the simulator to test your prediction, and complete its Claim–Evidence–Reasoning (CER) response.</p></div></div><div class="panel"><div class="scenario-tabs" role="tablist" aria-label="Engineering scenarios"><button role="tab" class="active" data-scen="0" aria-selected="true">Scenario 1 · Construction Site</button><button role="tab" class="active" data-scen="1" aria-selected="false">Scenario 2 · Emergency Rescue</button><button role="tab" class="active" data-scen="2" aria-selected="false">Scenario 3 · Battery Winch</button></div><div id="scenarioWorkspace"></div><div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)"><button id="saveReport" class="primary">Save lab report & unlock Physics Summary</button><p class="foot">Saving downloads a formatted Word (.doc) report, opens your email client addressed to ahmedpyra0@gmail.com with the full report summary, and unlocks the Grade 11 Physics Summary tab.</p><p id="reportStatus" role="status"></p></div></div></section>
+<section id="summary" class="hidden"><div class="hero"><div><div class="eyebrow">GRADE 11 PHYSICS · CONCEPT RECAP</div><h1>How pulleys really work.</h1><p>You tested the rigs and defended your engineering choices. Here is the simple physics behind what you observed.</p></div></div><div class="panel"><h2>The Core Idea: The Force–Distance Trade-Off</h2><p>Pulleys do <b>not</b> create free energy or reduce the total work needed to lift an object. Instead, they let you trade <b>force</b> for <b>distance</b>: by supporting the load with more rope strands, each strand carries a fraction of the weight, so you pull with less force—but you have to pull much more rope to raise the load the same height.</p><div class="summary-grid"><div class="formula-card"><h3>1. Gravity & Weight</h3><p class="muted">Every kilogram of mass is pulled down by Earth's gravity (g = 9.8 m/s²). In real life, moving pulley wheels also have mass that you must lift along with the cargo.</p><div class="formula-eq">Weight (N) = Mass (kg) × 9.8 m/s²</div></div><div class="formula-card"><h3>2. Ideal vs. Actual Mechanical Advantage</h3><p class="muted"><b>IMA</b> equals the number of rope strands supporting the load. <b>AMA</b> is lower in real life because axle friction and moving pulley weight add extra resistance.</p><div class="formula-eq">IMA = Supporting Strands (n)<br>AMA = Load Weight ÷ Required Pull</div></div><div class="formula-card"><h3>3. Rope Travel & Tapping Speed</h3><p class="muted">More supporting strands lower the force needed (so you can tap at a slower, comfortable pace), but the rope travels <b>n times</b> farther than the load rises.</p><div class="formula-eq">Rope Pulled = n × Lift Height</div></div><div class="formula-card"><h3>4. Work & Efficiency</h3><p class="muted">Useful work lifts the load. Input work is what you put into the rope. Friction turns extra input work into heat, lowering efficiency.</p><div class="formula-eq">Work = Force × Distance<br>Efficiency (%) = (Work Out ÷ Work In) × 100</div></div></div><div class="record" style="margin-top:20px"><h3 style="margin:0 0 8px;color:var(--mint)">Key Takeaways from Your 3 Scenarios</h3><ul style="margin:0;padding-left:20px;line-height:1.7;color:#d6e2f8"><li><b>Strength Limits (Scenario 1):</b> When a load is heavier than a worker's safe pulling limit, adding supporting strands divides the required force until it drops into a safe ergonomic zone.</li><li><b>Time & Speed Limits (Scenario 2):</b> More pulleys are not always better! Extra strands multiply rope distance, which takes more time and taps to pull when racing against a clock.</li><li><b>Energy & Friction Limits (Scenario 3):</b> Every pulley wheel adds friction (and moving wheels add mass). Using too many pulleys wastes battery energy as heat and can even make lifting a very light load harder!</li></ul></div></div></section>
+<section id="teacher" class="hidden"><div class="hero"><div><div class="eyebrow">LOCAL CLASSROOM RECORDS</div><h1>Teacher review.</h1><p>Reports from this browser only. This is a local review screen, not a secure sign-in or a shared online classroom.</p></div></div><div class="panel"><div class="btnrow"><button id="exportReports">Export reports JSON</button><button id="importReports">Import reports JSON</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="analysisgrid"><div><label for="teacherFilter">Teacher</label><input type="text" id="teacherFilter" placeholder="Filter by teacher name"></div><div><label for="classFilter">Class</label><input type="text" id="classFilter" placeholder="Filter by class"></div></div><div id="reports"></div></div></section>
+<p class="foot"><b>GRADE 11 · LESSON 6</b> &nbsp; Keep the load and height unchanged when comparing rigs. Pause freezes the scene.</p></div>
+<div class="modal hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="modalbox"><button class="close" data-close="profileModal" aria-label="Close">×</button><div class="eyebrow">YOUR LAB NOTEBOOK</div><h2 id="profileTitle">Ready, engineer?</h2><p>Add your details to label your trials, or play as a guest.</p><form id="profileForm"><label for="studentName">Student name</label><input id="studentName" type="text" maxlength="80" placeholder="Your name"><label for="className">Class / section</label><input id="className" type="text" maxlength="80" placeholder="Grade 11-A"><label for="teacherName">Teacher name</label><input id="teacherName" type="text" maxlength="80" placeholder="Your teacher"><div class="btnrow" style="margin-top:20px"><button class="primary" type="submit">Let’s play</button><button type="button" id="guestBtn">Play as guest</button></div></form><small class="muted">Stored on this device. No account or password needed.</small></div></div>
+<div class="modal hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="modalbox"><button class="close" data-close="helpModal" aria-label="Close">×</button><div class="eyebrow">HOW TO PLAY</div><h2 id="helpTitle">Rhythm is your power.</h2><p><b class="gold">1.</b> Test all <b>5 pulley rigs</b> in Play & lift to unlock the <b>Data lab</b>.</p><p><b class="gold">2.</b> Repeatedly tap the worker or TAP TO PULL. Higher pulling forces require a faster tapping rhythm to beat gravity; more strands lower the required speed, though you pull more total rope.</p><p><b class="gold">3.</b> Real-life physics (5% friction per wheel, 2 kg per moving pulley, and safe pull limits) are built in automatically.</p><p><b class="gold">4.</b> Complete the 3 Engineering Scenarios with CER explanations and save your report to unlock the Grade 11 Physics Summary.</p><button class="primary" data-close="helpModal">Got it</button></div></div><div id="toast" class="toast hidden" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const RIGS=[
+  {id:'direct',name:'Direct lift',short:'Direct',n:1,wheels:0,moving:0,color:'#ff8ba9',note:'Lift by hand · no rope'},
+  {id:'fixed',name:'Fixed pulley',short:'Fixed',n:1,wheels:1,moving:0,color:'#ffc45a',note:'Pull down · 1 supporting strand'},
+  {id:'two',name:'Fixed + movable',short:'2 strands',n:2,wheels:2,moving:1,color:'#60efcb',note:'2 supporting strands'},
+  {id:'three',name:'Compound pulley',short:'3 strands',n:3,wheels:3,moving:1,color:'#a69aff',note:'3 supporting strands'},
+  {id:'four',name:'Block and tackle',short:'4 strands',n:4,wheels:4,moving:2,color:'#64c9ff',note:'4 supporting strands'}
+];
+const KEY='lift-rush-v2';
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(KEY+key))??fallback}catch{return fallback}}
+function write(key,v){try{localStorage.setItem(KEY+key,JSON.stringify(v))}catch{}}
+
+let trials=read('-trials',[]),reports=read('-reports',[]),profile=read('-profile',{student:'Guest',class:'',teacher:''}),answers=read('-answers',{});
+let summaryUnlocked=read('-summary-unlocked',false);
+if(!Array.isArray(trials))trials=[];
+if(!Array.isArray(reports))reports=[];
+let entered=false;
+let activeScenarioIdx=0;
+
+// Predetermined real-life defaults: realistic friction (5%/wheel), moving pulley mass (2 kg/moving wheel), 250 N worker strength cap
+const DEFAULT_CONDITIONS={
+  label:'Standard Lab Conditions',
+  maxPull:250,
+  ropeLimit:0,
+  timeLimit:0,
+  energyLimit:0,
+  requireDownward:false,
+  note:'Real-life physics active: 5% friction per pulley wheel, 2 kg per moving pulley block, and 250 N safe worker strength cap.'
+};
+
+let S={
+  rig:0,
+  mass:20,
+  target:1,
+  maxPull:DEFAULT_CONDITIONS.maxPull,
+  ropeLimit:DEFAULT_CONDITIONS.ropeLimit,
+  timeLimit:DEFAULT_CONDITIONS.timeLimit,
+  energyLimit:DEFAULT_CONDITIONS.energyLimit,
+  requireDownward:DEFAULT_CONDITIONS.requireDownward,
+  missionLabel:DEFAULT_CONDITIONS.label,
+  missionNote:DEFAULT_CONDITIONS.note,
+  y:0,
+  rate:0,
+  taps:0,
+  elapsed:0,
+  started:false,
+  done:false,
+  failed:'',
+  paused:false,
+  upRope:0,
+  totalRopePulled:0,
+  tab:'play',
+  pulse:0
+};
+
+function allRigsCompleted(){
+  return new Set(trials.map(t=>t.rig)).size>=RIGS.length;
+}
+
+function getZone(force){
+  if(force<100)return{label:'Gentle',desc:'Sustainable all day',color:'#60efcb'};
+  if(force<=250)return{label:'Moderate',desc:'Tiring over many reps',color:'#ffc45a'};
+  if(force<=400)return{label:'Heavy',desc:'High injury risk / single lift only',color:'#ff9c6e'};
+  return{label:'Impossible',desc:'Exceeds human capacity',color:'#ff6b8b'};
+}
+
+// Always uses predetermined real-life physics: 5% friction per wheel + 2 kg per moving pulley wheel
+function physics(rig=S.rig,mass=S.mass,height=S.target){
+  let r=RIGS[rig];
+  let loadWeight=mass*9.8;
+  let blockMass=r.moving*2;
+  let totalWeight=(mass+blockMass)*9.8;
+  let ideal=totalWeight/r.n;
+  let force=ideal*(1+0.05*r.wheels);
+  let rope=r.n*height;
+  let workOut=loadWeight*height;
+  let workIn=force*rope;
+  return{
+    n:r.n,
+    weight:loadWeight,
+    totalWeight,
+    blockMass,
+    force,
+    rope,
+    workIn,
+    workOut,
+    ima:r.n,
+    ama:loadWeight/force,
+    efficiency:(workOut/workIn)*100,
+    zone:getZone(force)
+  };
+}
+
+const ROPE_PER_TAP=0.14;
+const DECAY_TAU=0.55;
+function requiredPace(){return Math.max(0.4,physics().force/55)}
+
+function getBlockReason(){
+  const p=physics();
+  if(S.requireDownward&&S.rig===0){
+    return{title:'Wrong Pull Direction',detail:'In this scenario, the worker must stand on the roof platform and pull downward. Direct lift pulls upward from the ground.'};
+  }
+  if(S.maxPull>0&&p.force>S.maxPull){
+    return{title:'Stalled · Overloaded',detail:`Required pull (${p.force.toFixed(1)} N) exceeds the ${S.maxPull} N safety/motor limit. Choose a rig with more supporting strands.`};
+  }
+  return null;
+}
+
+function failAttempt(reason,detail){
+  if(S.done||S.failed)return;
+  S.failed=reason;
+  $('winBadge').textContent='⚠';
+  $('winEyebrow').textContent='MISSION FAILED · '+reason.toUpperCase();
+  $('winTitle').textContent=reason;
+  $('winSummary').textContent=detail;
+  $('winNote').textContent='Select a different pulley rig and try again.';
+  $('winData').classList.toggle('hidden',!allRigsCompleted());
+  $('win').classList.remove('hidden');
+  $('tapBtn').disabled=true;
+  toast(reason);
+  update();
+}
+
+function startFresh(){
+  const block=getBlockReason();
+  Object.assign(S,{y:0,rate:0,taps:0,elapsed:0,started:false,done:false,failed:'',paused:false,upRope:0,totalRopePulled:0,pulse:0});
+  $('win').classList.add('hidden');
+  $('pauseBtn').textContent='Pause';
+  $('tapBtn').disabled=Boolean(block);
+  draw();
+  update();
+}
+
+function tap(){
+  if(!entered||S.done||S.failed||S.paused||S.tab!=='play'||!$('profileModal').classList.contains('hidden')||!$('helpModal').classList.contains('hidden'))return;
+  const block=getBlockReason();
+  if(block){
+    failAttempt(block.title,block.detail);
+    return;
+  }
+  S.started=true;
+  S.taps++;
+  S.rate+=1/DECAY_TAU;
+  S.pulse=1;
+  update();
+}
+
+function step(dt){
+  if(S.tab!=='play'||S.paused||S.done||S.failed||!S.started)return;
+  S.elapsed+=dt;
+  if(S.timeLimit>0&&S.elapsed>=S.timeLimit){
+    S.elapsed=S.timeLimit;
+    failAttempt('Out of time',`The ${S.timeLimit.toFixed(1)} s floodgate timer expired at ${S.y.toFixed(2)} m (${Math.round(100*S.y/S.target)}%). Fewer supporting strands lift the crate faster per tap.`);
+    return;
+  }
+  const p=physics();
+  const req=requiredPace();
+  const before=S.rate;
+  S.rate*=Math.exp(-dt/DECAY_TAU);
+  const avgRate=(before+S.rate)/2;
+  const ropeVel=(avgRate-req)*ROPE_PER_TAP;
+  const maxSlip=-Math.min(1.1,req*ROPE_PER_TAP*0.85);
+  const clampedRopeVel=Math.max(maxSlip,ropeVel);
+  const old=S.y;
+  S.y=clamp(S.y+(clampedRopeVel*dt)/p.n,0,S.target);
+  const dy=S.y-old;
+  if(dy>0){
+    S.upRope+=dy*p.n;
+    S.totalRopePulled+=dy*p.n;
+  }
+  S.pulse=Math.max(0,S.pulse-dt*5);
+
+  if(S.energyLimit>0){
+    const energyUsed=p.force*S.totalRopePulled;
+    if(energyUsed>S.energyLimit+1e-6){
+      failAttempt('Battery depleted',`The motor used all ${S.energyLimit} J of battery energy at ${S.y.toFixed(2)} m. Extra pulley friction wasted too much energy (total needed: ${p.workIn.toFixed(1)} J).`);
+      return;
+    }
+  }
+  if(S.ropeLimit>0&&S.totalRopePulled>S.ropeLimit+1e-6){
+    failAttempt('Out of rope',`You ran out of your ${S.ropeLimit.toFixed(1)} m rope supply at ${S.y.toFixed(2)} m. This rig requires ${p.rope.toFixed(2)} m.`);
+    return;
+  }
+  if(S.y>=S.target-1e-8)complete();
+}
+
+function complete(){
+  if(S.done)return;
+  S.done=true;
+  S.y=S.target;
+  const p=physics();
+  const t={
+    rig:S.rig,
+    name:RIGS[S.rig].name,
+    mass:S.mass,
+    height:S.target,
+    taps:S.taps,
+    time:S.elapsed,
+    force:p.force,
+    rope:p.rope,
+    upRope:S.upRope,
+    workIn:p.workIn,
+    workOut:p.workOut,
+    ima:p.ima,
+    ama:p.ama,
+    eff:p.efficiency,
+    zone:p.zone.label,
+    student:profile.student,
+    date:new Date().toISOString()
+  };
+  trials.push(t);
+  write('-trials',trials);
+  const unlocked=allRigsCompleted();
+  $('winBadge').textContent='★ ★ ★';
+  $('winEyebrow').textContent='LIFT COMPLETE · TRIAL SAVED';
+  $('winTitle').textContent='Load secured!';
+  $('winSummary').textContent=unlocked
+    ?`${S.mass} kg lifted ${S.target.toFixed(2)} m in ${S.elapsed.toFixed(1)} s (${p.force.toFixed(1)} N · ${p.zone.label}). All 5 setups tested — Data lab is now unlocked!`
+    :`${S.mass} kg lifted ${S.target.toFixed(2)} m in ${S.elapsed.toFixed(1)} s (${p.force.toFixed(1)} N · ${p.zone.label}). Test ${5-new Set(trials.map(x=>x.rig)).size} more pulley setup(s) to unlock the Data lab.`;
+  $('winNote').textContent='A catch holds the load after you reach the target.';
+  $('winData').classList.toggle('hidden',!unlocked);
+  $('win').classList.remove('hidden');
+  $('tapBtn').disabled=true;
+  toast(unlocked?'All 5 setups tested! Data lab unlocked.':'Lift secured. Trial saved.');
+  update();
+}
+
+function update(){
+  let p=physics(),req=requiredPace(),ratio=S.rate/req,pct=100*S.y/S.target,block=getBlockReason();
+  const completedCount=new Set(trials.map(t=>t.rig)).size;
+  const unlocked=completedCount>=RIGS.length;
+
+  // Lock/unlock Data tab and Summary tab
+  const navData=$('navData');
+  navData.textContent=unlocked?'02 · Data lab':'02 · Data lab 🔒';
+  navData.style.opacity=unlocked?'1':'0.55';
+  navData.title=unlocked?'View your recorded trials and charts':`Complete all 5 pulley setups first (${completedCount}/5 done)`;
+
+  const navSummary=$('navSummary');
+  navSummary.classList.toggle('hidden',!summaryUnlocked);
+
+  $('travelTitle').textContent=S.rig===0?'HAND TRAVEL':'NET ROPE TRAVEL';
+  $('travelHint').textContent=S.energyLimit>0
+    ?`Energy used: ${(p.force*S.totalRopePulled).toFixed(0)} / ${S.energyLimit} J (Total needed: ${p.workIn.toFixed(0)} J)`
+    :S.rig===0?'Hands and load move together.':`Total rope for target: ${p.rope.toFixed(2)} m`;
+  $('hudHeight').textContent=S.y.toFixed(2)+' m';
+  $('hudTaps').textContent=S.taps;
+  $('hudTime').textContent=S.timeLimit>0?`${Math.max(0,S.timeLimit-S.elapsed).toFixed(1)} s left`:S.elapsed.toFixed(1)+' s';
+  $('hudForce').textContent=p.force.toFixed(1)+' N';
+  $('hudForce').style.color=block?'#ff6b8b':'';
+  $('massLabel').textContent=S.mass+' kg';
+  $('heightLabel').textContent=S.target.toFixed(2)+' m';
+  $('ropeNow').textContent=(p.n*S.y).toFixed(2)+' m';
+  $('weightNow').textContent=p.totalWeight.toFixed(1)+' N';
+  $('weightHint').textContent=p.blockMass>0?`${S.mass} kg load + ${p.blockMass} kg moving pulleys (${p.zone.label})`:`${p.zone.label} effort zone (${p.zone.desc})`;
+  $('progressFill').style.width=pct+'%';
+  $('progressTrack').setAttribute('aria-valuenow',Math.round(pct));
+  $('progressLabel').textContent=`${Math.round(pct)}% · Target ${S.target.toFixed(2)} m`;
+  $('effortFill').style.width=clamp(ratio*50,0,100)+'%';
+  $('effortFill').style.background=block?'#ff6b8b':ratio>=1?'#60efcb':'#ffc45a';
+  $('paceLabel').textContent=block?'BLOCKED':Math.round(ratio*100)+'%';
+  $('paceTarget').textContent=block
+    ?block.detail
+    :`Min rhythm ≈ ${req.toFixed(1)} taps/s · ~${Math.ceil(p.rope/ROPE_PER_TAP)} taps for ${p.rope.toFixed(1)} m rope.`;
+
+  let status=S.done?'LOAD SECURED'
+    :S.failed?S.failed.toUpperCase()
+    :block?block.title.toUpperCase()
+    :S.paused?'PAUSED'
+    :!S.started?'READY TO LIFT'
+    :ratio>=1?'LIFTING · KEEP YOUR RHYTHM'
+    :S.y>0?'SLIPPING · TAP FASTER'
+    :'TAP FASTER TO GET LIFTING';
+  $('motionStatus').textContent=status;
+  $('motionStatus').style.color=(status.startsWith('SLIP')||block||S.failed)?'#ff9c9c':'#60efcb';
+  $('paceHint').textContent=block?'Switch to a suitable pulley rig to lift.':S.done?'Target reached. A catch now holds the load.':S.paused?'Resume when you are ready.':'Keep your effort above the white line.';
+  $('sceneLabel').textContent=RIGS[S.rig].name.toUpperCase()+' · '+S.missionLabel.toUpperCase();
+  $('mastery').textContent=`${completedCount} / 5`;
+  $('masteryHint').textContent=unlocked?'Data lab unlocked! Ready for Scenario challenges.':`Complete ${5-completedCount} more rig(s) to unlock Data lab.`;
+  $('constraintSummary').textContent=S.missionNote;
+  $('clearMissionBtn').classList.toggle('hidden',S.missionLabel===DEFAULT_CONDITIONS.label);
+
+  const matches=trials.filter(t=>t.rig===S.rig&&t.mass===S.mass&&t.height===S.target);
+  $('bestNow').textContent=matches.length?Math.min(...matches.map(t=>t.time)).toFixed(1)+' s':'No record yet';
+}
+
+function switchTab(tab){
+  if(tab==='data'&&!allRigsCompleted()){
+    const doneCount=new Set(trials.map(t=>t.rig)).size;
+    toast(`Complete all 5 pulley setups first (${doneCount}/5 completed) to unlock the Data lab.`);
+    return;
+  }
+  if(tab==='summary'&&!summaryUnlocked){
+    toast('Complete your Engineering Scenarios and save your lab report first.');
+    return;
+  }
+  if(S.started&&!S.done&&!S.failed&&!S.paused){S.paused=true;$('pauseBtn').textContent='Resume'}
+  S.tab=tab;
+  for(let id of ['play','data','analysis','summary','teacher'])$(id).classList.toggle('hidden',id!==tab);
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.tab===tab);
+    b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false');
+  });
+  if(tab==='data')renderData();
+  if(tab==='analysis')renderScenarioWorkspace();
+  if(tab==='teacher')renderReports();
+  update();
+}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),3000)}
+
+function renderData(){
+  $('trialRows').innerHTML=trials.length?trials.map((t,i)=>{
+    const z=getZone(t.force);
+    return `<tr><td>${i+1}</td><td style="color:${RIGS[t.rig]?.color||'#fff'}">${esc(t.name)}</td><td>${t.mass} kg</td><td>${t.height.toFixed(2)} m</td><td>${t.taps}</td><td>${t.time.toFixed(1)} s</td><td>${t.force.toFixed(1)} N</td><td>${t.rope.toFixed(2)} m</td><td>${t.workIn.toFixed(1)} / ${t.workOut.toFixed(1)} J</td><td>${t.ima} / ${t.ama.toFixed(2)}</td><td>${t.eff.toFixed(1)}%</td><td style="color:${z.color};font-weight:700">${z.label}</td></tr>`;
+  }).join(''):'<tr><td colspan="12">Complete a lift to record your first trial.</td></tr>';
+  let a=[],x=m=>65+m/50*790,y=f=>215-Math.min(f,550)/550*180;
+  for(let f=0;f<=500;f+=100)a.push(`<path d="M65 ${y(f)}H855" stroke="#2b3857"/><text x="50" y="${y(f)+5}" fill="#a6b4d1" text-anchor="end" font-size="13">${f}</text>`);
+  for(let m=5;m<=50;m+=5)a.push(`<text x="${x(m)}" y="240" text-anchor="middle" fill="#a6b4d1" font-size="13">${m}</text>`);
+  a.push('<text x="400" y="265" fill="#a6b4d1" font-size="14">Load mass (kg)</text><text x="65" y="18" fill="#a6b4d1" font-size="14">Required pulling force (N)</text>');
+  trials.forEach(t=>a.push(`<circle cx="${x(t.mass)}" cy="${y(t.force)}" r="6" fill="${RIGS[t.rig]?.color||'#fff'}"><title>${esc(t.name)}: ${t.mass} kg, ${t.force.toFixed(1)} N</title></circle>`));
+  $('chart').innerHTML=a.join('');
+  $('chartSummary').textContent=trials.length?`${trials.length} completed trials across ${new Set(trials.map(t=>t.rig)).size} pulley systems.`:'Your completed trials will appear here.';
+}
+
+function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function csv(v){let s=String(v??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function exportTrials(){let rows=[['Student','Rig','Mass kg','Height m','Taps','Time s','Force N','Net rope m','Total upward rope m','Work in J','Work out J','IMA','AMA','Efficiency %','Ergonomic Zone'],...trials.map(t=>[t.student,t.name,t.mass,t.height,t.taps,t.time.toFixed(2),t.force.toFixed(2),t.rope,t.upRope.toFixed(2),t.workIn.toFixed(2),t.workOut.toFixed(2),t.ima,t.ama.toFixed(2),t.eff.toFixed(1),getZone(t.force).label])];download('Lift_Rush_Trials.csv',rows.map(r=>r.map(csv).join('\r\n')),'text/csv;charset=utf-8')}
+function renderReports(){let tf=$('teacherFilter').value.toLowerCase(),cf=$('classFilter').value.toLowerCase();let items=reports.filter(r=>String(r.profile.teacher).toLowerCase().includes(tf)&&String(r.profile.class).toLowerCase().includes(cf));$('reports').innerHTML=items.length?items.map(r=>`<article class="record"><h2>${esc(r.profile.student)}</h2><p class="muted">${esc(r.profile.class)} · ${esc(r.profile.teacher)} · ${esc(new Date(r.date).toLocaleString())}</p><p>${r.trials.length} trials recorded</p>${Object.entries(r.answers).map(([k,v])=>`<p><b>${esc(k)}</b>: ${esc(v)}</p>`).join('')}<button data-report="${esc(r.id)}">Download report</button></article>`).join(''):'<p class="muted">No matching reports saved in this browser.</p>';document.querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>{let r=reports.find(r=>r.id===b.dataset.report);buildDocReport(r)})}
+function openModal(id){if(S.started&&!S.done&&!S.failed){S.paused=true;$('pauseBtn').textContent='Resume'}$(id).classList.remove('hidden');$(id).querySelector('input,button').focus()}
+function closeModal(id){$(id).classList.add('hidden');$(entered?'tapBtn':'studentPortal').focus()}
+let mode='student';
+function applyModeUI(){
+  const isStudent=mode==='student';
+  $('portalBtn').classList.toggle('hidden',isStudent);
+  $('teacherBtn').classList.toggle('hidden',isStudent);
+  $('profileBtn').classList.toggle('hidden',!isStudent);
+}
+function enterLab(tab,nextMode){
+  if(nextMode)mode=nextMode;
+  applyModeUI();
+  entered=true;$('portal').classList.add('hidden');$('labShell').classList.remove('hidden');switchTab(tab);$(tab==='teacher'?'importReports':'tapBtn').focus();
+}
+$('studentPortal').onclick=()=>{mode='student';openModal('profileModal')};
+$('teacherPortal').onclick=()=>enterLab('teacher','teacher');
+$('portalBtn').onclick=()=>{S.paused=true;$('pauseBtn').textContent='Resume';entered=false;$('labShell').classList.add('hidden');$('portal').classList.remove('hidden');$('studentPortal').focus()};
+
+function draw(){let p=physics(),progress=S.y/S.target,ground=405,crateBottom=ground-progress*190,my=crateBottom-95,top=105,a=[];const stroke='#ffcf70';
+a.push(`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c3156"/><stop offset="1" stop-color="#101b32"/></linearGradient><linearGradient id="crate" x2="0" y2="1"><stop stop-color="#ffce70"/><stop offset="1" stop-color="#d99637"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#769bc0" stroke-opacity=".06"/></pattern><pattern id="hazard" width="24" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="12" height="20" fill="#f5b94f"/><rect x="12" width="12" height="20" fill="#23314b"/></pattern></defs><rect width="900" height="470" fill="url(#sky)"/><rect width="900" height="470" fill="url(#grid)"/>`);
+for(let i=0;i<12;i++){let ht=45+(i*37)%115;a.push(`<rect x="${i*81}" y="${ground-ht}" width="55" height="${ht}" fill="#223959" opacity=".4"/>`)}a.push(`<rect y="405" width="900" height="65" fill="#17243d"/><path d="M0 405H900" stroke="#506581" stroke-width="3"/><rect y="438" width="900" height="12" fill="url(#hazard)" opacity=".6"/>`);
+if(S.rig!==0)a.push('<rect x="200" y="55" width="18" height="350" rx="3" fill="#405575"/><rect x="595" y="55" width="18" height="350" rx="3" fill="#405575"/><rect x="180" y="55" width="450" height="22" rx="4" fill="#5a7190"/><path d="M200 95L245 76M570 76L610 116" stroke="#8ca0ba" stroke-width="7"/>');
+let cx=440; if(S.rig===1)cx=400; if(S.rig===2)cx=420; if(S.rig===3)cx=440; if(S.rig===4)cx=440;
+a.push(`<path d="M275 215H578" stroke="#60efcb" stroke-width="2" stroke-dasharray="7 7" opacity=".7"/><text x="280" y="201" fill="#60efcb" font-size="14" font-weight="bold">TARGET ${S.target.toFixed(2)} m</text><path d="M270 405V215" stroke="#526989"/>`);for(let i=0;i<=4;i++){let yy=405-i*47.5;a.push(`<path d="M264 ${yy}h12" stroke="#91a6c3"/><text x="252" y="${yy+4}" text-anchor="end" fill="#a9bed9" font-size="12">${(S.target*i/4).toFixed(2)}</text>`)}
+function path(d,color=stroke){if(color===stroke){a.push(`<path d="${d}" fill="none" stroke="#101b2d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c88b36" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffe6a2" stroke-width="3" stroke-dasharray="3 5" stroke-dashoffset="${-S.y*p.n*100}" stroke-linecap="round"/>`)}else a.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`)}
+function wheel(x,y,r=20){let ang=S.y*p.n*150;a.push(`<g transform="translate(${x} ${y})"><circle cy="3" r="${r+5}" fill="#080f21" opacity=".5"/><circle r="${r+3}" fill="#15263e" stroke="#c3d3e5" stroke-width="3"/><circle r="${r-3}" fill="#4b6585" stroke="#23354c" stroke-width="3"/><g transform="rotate(${ang})" stroke="#9bb5cd" stroke-width="4"><path d="M-${r-7} 0H${r-7}M0 -${r-7}V${r-7}"/></g><circle r="8" fill="#24334c" stroke="#d2dfeb" stroke-width="2"/><circle r="3" fill="#ffc45a"/></g>`)}
+function fixed(x){path(`M${x} 77V85`,'#9eafc8');wheel(x,top)}
+const bob=S.pulse*6,handY=325+bob;
+if(S.rig===0){a.push(`<text x="580" y="115" fill="#ffb4c6" font-size="16" font-weight="bold">HANDS ON THE LOAD</text><text x="580" y="140" fill="#b5cfdf" font-size="13">Lift straight from the ground.</text><text x="580" y="162" fill="#b5cfdf" font-size="13">No rope. No pulley.</text>`)}
+if(S.rig===1){fixed(420);path(`M400 ${crateBottom-55}V105 A20 20 0 0 1 440 105 L686 ${handY}`)}
+if(S.rig===2){fixed(460);wheel(420,my);path(`M400 77V${my} A20 20 0 0 0 440 ${my} V105 A20 20 0 0 1 480 105 L686 ${handY}`);path(`M420 ${my}V${crateBottom-55}`,'#a5b7d2');a.push('<circle cx="400" cy="77" r="5" fill="#60efcb"/>')}
+if(S.rig===3){fixed(380);fixed(460);wheel(420,my);path(`M360 ${my}V105 A20 20 0 0 1 400 105 V${my} A20 20 0 0 0 440 ${my} V105 A20 20 0 0 1 480 105 L686 ${handY}`);path(`M360 ${my}V${my+28}H440 M420 ${my}V${my+28} M400 ${my+28}V${crateBottom-55}`,'#a5b7d2');cx=400;a.push(`<circle cx="360" cy="${my}" r="5" fill="#60efcb"/>`)}
+if(S.rig===4){fixed(420);fixed(500);wheel(380,my);wheel(460,my);path(`M360 77V${my} A20 20 0 0 0 400 ${my} V105 A20 20 0 0 1 440 105 V${my} A20 20 0 0 0 480 ${my} V105 A20 20 0 0 1 520 105 L686 ${handY}`);path(`M380 ${my}V${my+28}H460 V${my} M420 ${my+28}V${crateBottom-55}`,'#a5b7d2');cx=420;a.push('<circle cx="360" cy="77" r="5" fill="#60efcb"/>')}
+a.push(`<ellipse cx="${cx}" cy="407" rx="57" ry="7" fill="#000" opacity="${.3-progress*.15}"/><g transform="translate(${cx-44} ${crateBottom-55})"><rect width="88" height="55" rx="6" fill="url(#crate)" stroke="#fce3a0" stroke-width="2"/><path d="M14 0V55M74 0V55" stroke="#a36b23" stroke-width="7"/><rect x="24" y="12" width="40" height="29" rx="4" fill="#192943"/><text x="44" y="32" text-anchor="middle" fill="#ffe1a1" font-size="17" font-weight="bold">${S.mass} kg</text></g>`);
+const block=getBlockReason();
+if(S.rig!==0){let lean=S.pulse*5; a.push(`<ellipse cx="735" cy="407" rx="50" ry="9" fill="#000" opacity=".3"/><g transform="translate(735 400) rotate(${lean})"><path d="M-12 -48L-22 -7H-40M10 -48L26 -7H43" fill="none" stroke="#142139" stroke-width="15" stroke-linecap="round"/><path d="M-12 -48L-22 -12M10 -48L26 -12" fill="none" stroke="#6484af" stroke-width="10"/><rect x="-24" y="-103" width="46" height="62" rx="13" fill="#f18342" stroke="#ffba6b" stroke-width="2"/><path d="M-15 -98V-47M12 -98V-47M-22 -65H20" stroke="#f9eead" stroke-width="6"/><path d="M-20 -88L-43 -72L-49 ${-75+bob}" fill="none" stroke="#f09b67" stroke-width="12" stroke-linecap="round"/><path d="M18 -90L-18 -75L-48 ${-75+bob}" fill="none" stroke="#ffbd89" stroke-width="10" stroke-linecap="round"/><rect x="-10" y="-116" width="17" height="19" rx="5" fill="#dd925f"/><circle cx="-2" cy="-130" r="22" fill="#ffc394"/><circle cx="-12" cy="-130" r="2.5" fill="#192943"/><path d="M-15 -119Q-7 -114 -1 -121" fill="none" stroke="#975b44" stroke-width="2"/><path d="M-27 -137Q-26 -163 -2 -163Q22 -160 22 -137Z" fill="#ffcb58"/><path d="M-31 -137H27M-4 -160V-140" stroke="#ffe499" stroke-width="6" stroke-linecap="round"/></g>`);
+a.push(`<rect x="655" y="228" width="165" height="33" rx="16" fill="${block?'#6b2032':S.pulse>0?'#ffc45a':'#233e60'}" stroke="#7093b9"/><text x="737" y="249" text-anchor="middle" fill="${S.pulse>0&&!block?'#16243c':'#e4f4ff'}" font-size="13" font-weight="bold">${block?'BLOCKED!':S.done?'NICE WORK!':S.paused?'PAUSED':'TAP THE WORKER'}</text>`);
+}else{
+const hipY=365-Math.min(progress*2,1)*35,shoulderY=hipY-57,headY=shoulderY-36,handY=crateBottom-25;
+a.push(`<ellipse cx="510" cy="407" rx="48" ry="8" fill="#000" opacity=".3"/><path d="M500 ${hipY}L480 378L490 399M523 ${hipY}L542 377L539 399" fill="none" stroke="#6e90bc" stroke-width="16" stroke-linecap="round"/><path d="M476 400H497M528 400H550" stroke="#101b30" stroke-width="12" stroke-linecap="round"/><rect x="487" y="${shoulderY-7}" width="48" height="67" rx="14" fill="#ed8648" stroke="#ffc777" stroke-width="2"/><path d="M497 ${shoulderY}V${shoulderY+51}M524 ${shoulderY}V${shoulderY+51}M490 ${shoulderY+35}H531" stroke="#fff1a7" stroke-width="6"/><rect x="501" y="${headY+15}" width="18" height="17" rx="6" fill="#df9c70"/><circle cx="509" cy="${headY}" r="22" fill="#ffc394"/><circle cx="498" cy="${headY}" r="2.5" fill="#192943"/><path d="M486 ${headY-7}Q486 ${headY-33}509 ${headY-33}Q532 ${headY-30}532 ${headY-7}Z" fill="#ffcb58"/><path d="M482 ${headY-7}H537M508 ${headY-30}V${headY-10}" stroke="#ffe499" stroke-width="6" stroke-linecap="round"/><path d="M493 ${shoulderY+6}Q464 ${shoulderY+24} 404 ${handY}M528 ${shoulderY+6}Q510 ${handY+12} 479 ${handY}" fill="none" stroke="#ffc394" stroke-width="11" stroke-linecap="round"/><rect x="396" y="${handY-7}" width="15" height="14" rx="5" fill="#ffd9ad"/><rect x="472" y="${handY-7}" width="15" height="14" rx="5" fill="#ffd9ad"/><rect x="580" y="275" width="165" height="33" rx="16" fill="${block?'#6b2032':S.pulse>0?'#ffc45a':'#233e60'}" stroke="#7093b9"/><text x="662" y="296" text-anchor="middle" fill="${S.pulse>0&&!block?'#16243c':'#e4f4ff'}" font-size="13" font-weight="bold">${block?'BLOCKED!':S.done?'NICE WORK!':S.paused?'PAUSED':'TAP THE WORKER'}</text>`);
+}
+Object.assign($('actorTap').style,S.rig===0?{left:'42%',top:'35%',width:'20%',height:'52%'}:{left:'73%',top:'48%',width:'19%',height:'43%'});
+if(S.done)a.push(`<path d="M${cx-54} 220h108" stroke="#60efcb" stroke-width="6"/>`);
+$('scene').innerHTML=a.join('')}
+
+function selectRig(idx){
+  S.rig=idx;
+  document.querySelectorAll('[data-rig]').forEach(x=>{
+    const active=+x.dataset.rig===idx;
+    x.classList.toggle('active',active);
+    x.setAttribute('aria-pressed',active);
+  });
+}
+
+function resetToDefaultConditions(){
+  Object.assign(S,{
+    maxPull:DEFAULT_CONDITIONS.maxPull,
+    ropeLimit:DEFAULT_CONDITIONS.ropeLimit,
+    timeLimit:DEFAULT_CONDITIONS.timeLimit,
+    energyLimit:DEFAULT_CONDITIONS.energyLimit,
+    requireDownward:DEFAULT_CONDITIONS.requireDownward,
+    missionLabel:DEFAULT_CONDITIONS.label,
+    missionNote:DEFAULT_CONDITIONS.note
+  });
+  startFresh();
+  toast('Reset to standard lab conditions.');
+}
+
+$('rigButtons').innerHTML=RIGS.map((r,i)=>`<button class="rig ${i===0?'active':''}" data-rig="${i}" aria-pressed="${i===0}"><span class="icon">${i===0?'↑':r.n+'×'}</span><span>${r.name}<small>${r.note}</small></span></button>`).join('');
+document.querySelectorAll('[data-rig]').forEach(b=>b.onclick=()=>{selectRig(+b.dataset.rig);startFresh()});
+$('mass').addEventListener('input',()=>{S.mass=+$('mass').value;startFresh()});
+$('height').addEventListener('input',()=>{S.target=+$('height').value;startFresh()});
+$('clearMissionBtn').onclick=resetToDefaultConditions;
+
+for(let id of ['actorTap','tapBtn'])$(id).addEventListener('click',tap);
+window.addEventListener('keydown',e=>{if(e.code!=='Space'||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(!['actorTap','tapBtn'].includes(document.activeElement.id)&&document.activeElement.tagName==='BUTTON')return;e.preventDefault();if(!e.repeat)tap()});
+$('resetBtn').onclick=startFresh;$('again').onclick=startFresh;$('winData').onclick=()=>switchTab('data');$('pauseBtn').onclick=()=>{if(S.done||S.failed)return;S.paused=!S.paused;$('pauseBtn').textContent=S.paused?'Resume':'Pause';update()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('teacherBtn').onclick=()=>switchTab('teacher');$('exportTrials').onclick=exportTrials;$('clearTrials').onclick=()=>{if(trials.length&&!confirm('Clear completed trials from this browser? Saved reports remain.'))return;trials=[];write('-trials',trials);renderData();update()};
+$('profileBtn').onclick=()=>openModal('profileModal');$('helpBtn').onclick=()=>openModal('helpModal');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));$('profileForm').onsubmit=e=>{e.preventDefault();profile={student:$('studentName').value.trim()||'Guest',class:$('className').value.trim(),teacher:$('teacherName').value.trim()};write('-profile',profile);$('profileBtn').textContent=profile.student;closeModal('profileModal');if(!entered)enterLab('play','student')};$('guestBtn').onclick=()=>{profile={student:'Guest',class:'',teacher:''};$('profileBtn').textContent='Guest';closeModal('profileModal');if(!entered)enterLab('play','student')};$('studentName').value=profile.student==='Guest'?'':profile.student;$('className').value=profile.class;$('teacherName').value=profile.teacher;$('profileBtn').textContent=profile.student==='Guest'?'Your profile':profile.student;
+
+const SCENARIOS=[
+  {
+    id:'s1',
+    name:'Scenario 1 · The Construction Site',
+    tag:'STRENGTH LIMIT + SAFETY',
+    situation:'A worker standing on a roof platform needs to lift a 45 kg bag of cement up 3.0 m. To prevent back injury, the worker cannot pull with more than 200 N of force and must pull downward from the platform.',
+    task:'Test the pulley systems in the simulator. Which pulley system is the minimum required to lift the cement safely, and how much total rope must the worker pull?',
+    stats:[
+      {label:'Load Mass',val:'45 kg'},
+      {label:'Target Height',val:'3.0 m'},
+      {label:'Max Safe Pull',val:'200 N'},
+      {label:'Pull Direction',val:'Downward'}
+    ],
+    preset:{
+      rig:1,
+      mass:45,
+      height:3.0,
+      maxPull:200,
+      ropeLimit:0,
+      timeLimit:0,
+      energyLimit:0,
+      requireDownward:true,
+      missionLabel:'Scenario 1 · Construction',
+      missionNote:'Scenario 1 active: 45 kg cement bag, 3.0 m lift, 200 N max pull cap, downward pull required.'
+    }
+  },
+  {
+    id:'s2',
+    name:'Scenario 2 · The Emergency Rescue',
+    tag:'TIME VS. EFFORT',
+    situation:'You need to lift a 25 kg supply crate onto a 2.0 m ledge before a floodgate closes in 6.0 seconds. You can safely pull up to 300 N.',
+    task:'Compare the Fixed Pulley and the Compound Pulley (3 strands) for this rescue. Why does the "easiest" pulley fail the mission?',
+    stats:[
+      {label:'Load Mass',val:'25 kg'},
+      {label:'Target Height',val:'2.0 m'},
+      {label:'Time Limit',val:'6.0 s'},
+      {label:'Max Safe Pull',val:'300 N'}
+    ],
+    preset:{
+      rig:1,
+      mass:25,
+      height:2.0,
+      maxPull:300,
+      ropeLimit:0,
+      timeLimit:6.0,
+      energyLimit:0,
+      requireDownward:false,
+      missionLabel:'Scenario 2 · Rescue',
+      missionNote:'Scenario 2 active: 25 kg supply crate, 2.0 m lift, 6.0 s floodgate countdown, 300 N pull cap.'
+    }
+  },
+  {
+    id:'s3',
+    name:'Scenario 3 · The Battery-Powered Winch',
+    tag:'ENERGY & EFFICIENCY',
+    situation:'A small solar-powered motor has a battery with only 500 J of energy remaining and can pull up to 250 N. It must lift a 20 kg camera up 2.0 m (Useful Output Work = 392 J).',
+    task:'Test the pulley systems to see which rigs finish lifting the camera before the 500 J battery dies, and which ones run out of energy mid-lift.',
+    stats:[
+      {label:'Load Mass',val:'20 kg'},
+      {label:'Target Height',val:'2.0 m'},
+      {label:'Battery Energy',val:'500 J max'},
+      {label:'Motor Max Pull',val:'250 N'}
+    ],
+    preset:{
+      rig:1,
+      mass:20,
+      height:2.0,
+      maxPull:250,
+      ropeLimit:0,
+      timeLimit:0,
+      energyLimit:500,
+      requireDownward:false,
+      missionLabel:'Scenario 3 · Battery Winch',
+      missionNote:'Scenario 3 active: 20 kg camera, 2.0 m lift, 500 J battery limit, 250 N motor cap.'
+    }
+  }
+];
+
+function renderScenarioWorkspace(){
+  const sc=SCENARIOS[activeScenarioIdx];
+  document.querySelectorAll('[data-scen]').forEach(b=>{
+    const active=+b.dataset.scen===activeScenarioIdx;
+    b.classList.toggle('active',active);
+    b.setAttribute('aria-selected',active);
+  });
+
+  const cKey=`${sc.name} — Claim`;
+  const eKey=`${sc.name} — Evidence`;
+  const rKey=`${sc.name} — Reasoning`;
+
+  $('scenarioWorkspace').innerHTML=`
+    <div class="brief-box">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">${sc.tag}</div>
+          <h2 style="margin-top:4px">${sc.name}</h2>
+        </div>
+        <button type="button" class="primary" id="loadScenarioBtn">Test this scenario in simulator →</button>
+      </div>
+      <p style="font-size:15px;color:#e9efff;margin-top:10px"><b>Situation:</b> ${sc.situation}</p>
+      <p style="font-size:15px;color:var(--mint)"><b>Your Task:</b> ${sc.task}</p>
+      <div class="brief-grid">
+        ${sc.stats.map(st=>`<div class="brief-stat"><small>${st.label}</small><strong>${st.val}</strong></div>`).join('')}
+      </div>
+    </div>
+    <div class="cer-grid">
+      <div>
+        <label for="cerClaim">1. Claim — Which pulley system solves this mission best?</label>
+        <textarea id="cerClaim" style="min-height:70px" placeholder="State clearly which pulley rig wins (or succeeds) for ${sc.name}…">${esc(answers[cKey]||'')}</textarea>
+      </div>
+      <div>
+        <label for="cerEvidence">2. Evidence — Cite at least 3 exact measurements from your simulation trials</label>
+        <textarea id="cerEvidence" style="min-height:85px" placeholder="Include exact numbers from your trials (e.g., Required Pull in N, Net Rope in m, Time in s, Work In in J, or Efficiency %)...">${esc(answers[eKey]||'')}</textarea>
+      </div>
+      <div>
+        <label for="cerReasoning">3. Reasoning — Explain the physics behind why your evidence supports your claim</label>
+        <textarea id="cerReasoning" style="min-height:85px" placeholder="Connect your numbers to supporting strands (IMA), the force–distance trade-off, friction, or energy…">${esc(answers[rKey]||'')}</textarea>
+      </div>
+    </div>
+  `;
+
+  $('loadScenarioBtn').onclick=()=>{
+    const p=sc.preset;
+    selectRig(p.rig);
+    $('mass').value=S.mass=p.mass;
+    $('height').value=S.target=p.height;
+    S.maxPull=p.maxPull;
+    S.ropeLimit=p.ropeLimit;
+    S.timeLimit=p.timeLimit;
+    S.energyLimit=p.energyLimit;
+    S.requireDownward=p.requireDownward;
+    S.missionLabel=p.missionLabel;
+    S.missionNote=p.missionNote;
+    startFresh();
+    switchTab('play');
+    toast(`Loaded ${sc.name} into simulator.`);
+  };
+
+  $('cerClaim').oninput=()=>{answers[cKey]=$('cerClaim').value;write('-answers',answers)};
+  $('cerEvidence').oninput=()=>{answers[eKey]=$('cerEvidence').value;write('-answers',answers)};
+  $('cerReasoning').oninput=()=>{answers[rKey]=$('cerReasoning').value;write('-answers',answers)};
+}
+
+document.querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{
+  activeScenarioIdx=+b.dataset.scen;
+  renderScenarioWorkspace();
+});
+
+function buildDocReport(rep){
+  const studentTrials=rep.trials.length?rep.trials:trials;
+  const trialRowsHtml=studentTrials.length
+    ?studentTrials.map((t,i)=>`<tr>
+        <td>${i+1}</td>
+        <td>${esc(t.name)}</td>
+        <td>${t.mass} kg</td>
+        <td>${t.height.toFixed(2)} m</td>
+        <td>${t.taps}</td>
+        <td>${t.time.toFixed(1)} s</td>
+        <td>${t.force.toFixed(1)} N</td>
+        <td>${t.rope.toFixed(2)} m</td>
+        <td>${t.workIn.toFixed(1)} / ${t.workOut.toFixed(1)} J</td>
+        <td>${t.ima} / ${t.ama.toFixed(2)}</td>
+        <td>${t.eff.toFixed(1)}%</td>
+        <td>${esc(t.zone||getZone(t.force).label)}</td>
+      </tr>`).join('')
+    :'<tr><td colspan="12">No trials recorded yet.</td></tr>';
+
+  const cerEntries=Object.entries(rep.answers||{});
+  const cerHtml=cerEntries.length
+    ?cerEntries.map(([k,v])=>`<div style="margin-bottom:14px;padding:12px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;">
+        <div style="font-weight:bold;color:#0f172a;margin-bottom:6px;">${esc(k)}</div>
+        <div style="color:#1e293b;white-space:pre-wrap;">${esc(v||'(No response entered)')}</div>
+      </div>`).join('')
+    :'<p>No CER scenario responses entered.</p>';
+
+  const safeStudent=(rep.profile.student||'Student').replace(/[^a-zA-Z0-9_-]+/g,'_');
+  const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Lift Rush Lab Report</title>
+<style>
+  body{font-family:Calibri,Arial,sans-serif;color:#0f172a;line-height:1.5;margin:28px;}
+  h1{color:#0f172a;border-bottom:2px solid #d97706;padding-bottom:8px;margin-bottom:6px;}
+  h2{color:#1e3a8a;margin-top:24px;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}
+  .meta{background:#f1f5f9;padding:12px 16px;border-radius:6px;margin-bottom:18px;}
+  table{width:100%;border-collapse:collapse;font-size:11pt;margin-top:10px;}
+  th,td{border:1px solid #94a3b8;padding:6px 8px;text-align:left;}
+  th{background:#e2e8f0;color:#0f172a;font-weight:bold;}
+</style>
+</head>
+<body>
+  <h1>Lift Rush · Pulley Challenge Lab Report</h1>
+  <p style="color:#475569;margin-top:0;">Grade 11 Physics · Real-Life Pulley Mechanics &amp; CER Investigation</p>
+  <div class="meta">
+    <b>Student Name:</b> ${esc(rep.profile.student||'Guest')}<br>
+    <b>Class / Section:</b> ${esc(rep.profile.class||'—')}<br>
+    <b>Teacher Name:</b> ${esc(rep.profile.teacher||'—')}<br>
+    <b>Date Submitted:</b> ${esc(new Date(rep.date).toLocaleString())}
+  </div>
+  <h2>1. Recorded Simulation Trials</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Rig</th><th>Mass</th><th>Height</th><th>Taps</th><th>Time</th><th>Req. Pull</th><th>Net Rope</th><th>Work In/Out</th><th>IMA/AMA</th><th>Efficiency</th><th>Zone</th></tr>
+    </thead>
+    <tbody>${trialRowsHtml}</tbody>
+  </table>
+  <h2>2. Engineering Scenarios (Claim · Evidence · Reasoning)</h2>
+  ${cerHtml}
+</body>
+</html>`;
+
+  download(`Lift_Rush_Report_${safeStudent}.doc`, docHtml, 'application/msword;charset=utf-8');
+}
+
+function buildPlainTextReport(rep){
+  const studentTrials=rep.trials.length?rep.trials:trials;
+  const trialLines=studentTrials.length
+    ?studentTrials.map((t,i)=>`${i+1}. ${t.name} | Mass: ${t.mass} kg | Height: ${t.height.toFixed(2)} m | Taps: ${t.taps} | Time: ${t.time.toFixed(1)} s | Pull: ${t.force.toFixed(1)} N | Rope: ${t.rope.toFixed(2)} m | Work In/Out: ${t.workIn.toFixed(1)}/${t.workOut.toFixed(1)} J | IMA/AMA: ${t.ima}/${t.ama.toFixed(2)} | Eff: ${t.eff.toFixed(1)}% | Zone: ${t.zone||getZone(t.force).label}`).join('\n')
+    :'No trials recorded yet.';
+
+  const cerLines=Object.keys(rep.answers||{}).length
+    ?Object.entries(rep.answers).map(([k,v])=>`[${k}]\n${v||'(No response entered)'}`).join('\n\n')
+    :'No CER scenario responses entered.';
+
+  return [
+    'LIFT RUSH · PULLEY CHALLENGE LAB REPORT',
+    '====================================',
+    `Student Name: ${rep.profile.student||'Guest'}`,
+    `Class / Section: ${rep.profile.class||'—'}`,
+    `Teacher Name: ${rep.profile.teacher||'—'}`,
+    `Date Submitted: ${new Date(rep.date).toLocaleString()}`,
+    '',
+    '1. RECORDED SIMULATION TRIALS',
+    '-----------------------------',
+    trialLines,
+    '',
+    '2. ENGINEERING SCENARIOS (CER)',
+    '------------------------------',
+    cerLines
+  ].join('\n');
+}
+
+function sendReportEmail(rep){
+  const to='ahmedpyra0@gmail.com';
+  const student=rep.profile.student||'Guest';
+  const cls=rep.profile.class?` (${rep.profile.class})`:'';
+  const subject=encodeURIComponent(`Lift Rush Lab Report - ${student}${cls}`);
+  const fullBody=buildPlainTextReport(rep);
+  const shortBody=encodeURIComponent(fullBody.slice(0,1500));
+  const mailtoUrl=`mailto:${to}?subject=${subject}&body=${shortBody}`;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(fullBody).catch(()=>{});
+    }
+  }catch{}
+  const link=document.createElement('a');
+  link.href=mailtoUrl;
+  link.style.display='none';
+  document.body.appendChild(link);
+  link.click();
+  setTimeout(()=>link.remove(),300);
+}
+
+$('saveReport').onclick=()=>{
+  let r={
+    id:Date.now()+'-'+Math.random().toString(36).slice(2),
+    date:new Date().toISOString(),
+    profile:{...profile},
+    trials:trials.filter(t=>t.student===profile.student).map(t=>({...t})),
+    answers:{...answers}
+  };
+  reports.push(r);
+  write('-reports',reports);
+  summaryUnlocked=true;
+  write('-summary-unlocked',true);
+  const mailtoHref=`mailto:ahmedpyra0@gmail.com?subject=${encodeURIComponent('Lift Rush Lab Report - '+(r.profile.student||'Guest'))}&body=${encodeURIComponent(buildPlainTextReport(r).slice(0,1500))}`;
+  $('reportStatus').innerHTML=`Report saved and downloaded as <b>.doc</b>. Full report text was copied to clipboard—if your mail app didn't open automatically, <a href="${esc(mailtoHref)}" style="color:var(--mint);text-decoration:underline">click here to email ahmedpyra0@gmail.com</a>.`;
+  buildDocReport(r);
+  sendReportEmail(r);
+  toast('Report saved (.doc downloaded & email triggered for ahmedpyra0@gmail.com).');
+  update();
+};
+
+$('teacherFilter').oninput=renderReports;$('classFilter').oninput=renderReports;$('exportReports').onclick=()=>download('Lift_Rush_Reports.json',JSON.stringify(reports,null,2),'application/json');$('importReports').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>3000000)throw Error();let imported=JSON.parse(await file.text());if(!Array.isArray(imported)||!imported.every(r=>r&&r.id&&r.profile&&typeof r.profile.student==='string'&&Array.isArray(r.trials)&&r.answers&&typeof r.answers==='object'&&!Array.isArray(r.answers)))throw Error();let known=new Set(reports.map(r=>r.id));for(let r of imported)if(!known.has(r.id)){reports.push(r);known.add(r.id)}write('-reports',reports);renderReports();toast('Reports imported.')}catch{toast('Choose a valid Lift Rush report JSON file.')}e.target.value=''};
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.started&&!S.done&&!S.failed){S.paused=true;$('pauseBtn').textContent='Resume'}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){for(let id of ['profileModal','helpModal'])if(!$(id).classList.contains('hidden'))closeModal(id)}});
+document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...modal.querySelectorAll('button,input')],first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}));
+let previous=0;function loop(t){const dt=Math.min((t-previous)/1000||0,.05);previous=t;step(dt);if(entered&&S.tab==='play'){draw();update()}requestAnimationFrame(loop)}startFresh();renderScenarioWorkspace();requestAnimationFrame(loop);
+</script></body></html>
